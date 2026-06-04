@@ -9,12 +9,62 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TrendingRouteImport } from './routes/trending'
+import { Route as SecurityRouteImport } from './routes/security'
+import { Route as ScanRouteImport } from './routes/scan'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as HomeRouteImport } from './routes/home'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ShopkeeperOnboardingRouteImport } from './routes/shopkeeper.onboarding'
 import { Route as ShopkeeperDetailsRouteImport } from './routes/shopkeeper.details'
+import { Route as ShopkeeperDashboardRouteImport } from './routes/shopkeeper.dashboard'
+import { Route as ShopIdRouteImport } from './routes/shop.$id'
 import { Route as AuthShopkeeperRouteImport } from './routes/auth.shopkeeper'
 import { Route as AuthCustomerRouteImport } from './routes/auth.customer'
 
+const TrendingRoute = TrendingRouteImport.update({
+  id: '/trending',
+  path: '/trending',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SecurityRoute = SecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanRoute = ScanRouteImport.update({
+  id: '/scan',
+  path: '/scan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -30,6 +80,16 @@ const ShopkeeperDetailsRoute = ShopkeeperDetailsRouteImport.update({
   path: '/shopkeeper/details',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopkeeperDashboardRoute = ShopkeeperDashboardRouteImport.update({
+  id: '/shopkeeper/dashboard',
+  path: '/shopkeeper/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopIdRoute = ShopIdRouteImport.update({
+  id: '/shop/$id',
+  path: '/shop/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthShopkeeperRoute = AuthShopkeeperRouteImport.update({
   id: '/auth/shopkeeper',
   path: '/auth/shopkeeper',
@@ -43,23 +103,53 @@ const AuthCustomerRoute = AuthCustomerRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/faq': typeof FaqRoute
+  '/home': typeof HomeRoute
+  '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
+  '/scan': typeof ScanRoute
+  '/security': typeof SecurityRoute
+  '/trending': typeof TrendingRoute
   '/auth/customer': typeof AuthCustomerRoute
   '/auth/shopkeeper': typeof AuthShopkeeperRoute
+  '/shop/$id': typeof ShopIdRoute
+  '/shopkeeper/dashboard': typeof ShopkeeperDashboardRoute
   '/shopkeeper/details': typeof ShopkeeperDetailsRoute
   '/shopkeeper/onboarding': typeof ShopkeeperOnboardingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/faq': typeof FaqRoute
+  '/home': typeof HomeRoute
+  '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
+  '/scan': typeof ScanRoute
+  '/security': typeof SecurityRoute
+  '/trending': typeof TrendingRoute
   '/auth/customer': typeof AuthCustomerRoute
   '/auth/shopkeeper': typeof AuthShopkeeperRoute
+  '/shop/$id': typeof ShopIdRoute
+  '/shopkeeper/dashboard': typeof ShopkeeperDashboardRoute
   '/shopkeeper/details': typeof ShopkeeperDetailsRoute
   '/shopkeeper/onboarding': typeof ShopkeeperOnboardingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/faq': typeof FaqRoute
+  '/home': typeof HomeRoute
+  '/profile': typeof ProfileRoute
+  '/saved': typeof SavedRoute
+  '/scan': typeof ScanRoute
+  '/security': typeof SecurityRoute
+  '/trending': typeof TrendingRoute
   '/auth/customer': typeof AuthCustomerRoute
   '/auth/shopkeeper': typeof AuthShopkeeperRoute
+  '/shop/$id': typeof ShopIdRoute
+  '/shopkeeper/dashboard': typeof ShopkeeperDashboardRoute
   '/shopkeeper/details': typeof ShopkeeperDetailsRoute
   '/shopkeeper/onboarding': typeof ShopkeeperOnboardingRoute
 }
@@ -67,36 +157,132 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/faq'
+    | '/home'
+    | '/profile'
+    | '/saved'
+    | '/scan'
+    | '/security'
+    | '/trending'
     | '/auth/customer'
     | '/auth/shopkeeper'
+    | '/shop/$id'
+    | '/shopkeeper/dashboard'
     | '/shopkeeper/details'
     | '/shopkeeper/onboarding'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/faq'
+    | '/home'
+    | '/profile'
+    | '/saved'
+    | '/scan'
+    | '/security'
+    | '/trending'
     | '/auth/customer'
     | '/auth/shopkeeper'
+    | '/shop/$id'
+    | '/shopkeeper/dashboard'
     | '/shopkeeper/details'
     | '/shopkeeper/onboarding'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/faq'
+    | '/home'
+    | '/profile'
+    | '/saved'
+    | '/scan'
+    | '/security'
+    | '/trending'
     | '/auth/customer'
     | '/auth/shopkeeper'
+    | '/shop/$id'
+    | '/shopkeeper/dashboard'
     | '/shopkeeper/details'
     | '/shopkeeper/onboarding'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  FaqRoute: typeof FaqRoute
+  HomeRoute: typeof HomeRoute
+  ProfileRoute: typeof ProfileRoute
+  SavedRoute: typeof SavedRoute
+  ScanRoute: typeof ScanRoute
+  SecurityRoute: typeof SecurityRoute
+  TrendingRoute: typeof TrendingRoute
   AuthCustomerRoute: typeof AuthCustomerRoute
   AuthShopkeeperRoute: typeof AuthShopkeeperRoute
+  ShopIdRoute: typeof ShopIdRoute
+  ShopkeeperDashboardRoute: typeof ShopkeeperDashboardRoute
   ShopkeeperDetailsRoute: typeof ShopkeeperDetailsRoute
   ShopkeeperOnboardingRoute: typeof ShopkeeperOnboardingRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/trending': {
+      id: '/trending'
+      path: '/trending'
+      fullPath: '/trending'
+      preLoaderRoute: typeof TrendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/security': {
+      id: '/security'
+      path: '/security'
+      fullPath: '/security'
+      preLoaderRoute: typeof SecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan': {
+      id: '/scan'
+      path: '/scan'
+      fullPath: '/scan'
+      preLoaderRoute: typeof ScanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -118,6 +304,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopkeeperDetailsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shopkeeper/dashboard': {
+      id: '/shopkeeper/dashboard'
+      path: '/shopkeeper/dashboard'
+      fullPath: '/shopkeeper/dashboard'
+      preLoaderRoute: typeof ShopkeeperDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop/$id': {
+      id: '/shop/$id'
+      path: '/shop/$id'
+      fullPath: '/shop/$id'
+      preLoaderRoute: typeof ShopIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/auth/shopkeeper': {
       id: '/auth/shopkeeper'
       path: '/auth/shopkeeper'
@@ -137,8 +337,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  FaqRoute: FaqRoute,
+  HomeRoute: HomeRoute,
+  ProfileRoute: ProfileRoute,
+  SavedRoute: SavedRoute,
+  ScanRoute: ScanRoute,
+  SecurityRoute: SecurityRoute,
+  TrendingRoute: TrendingRoute,
   AuthCustomerRoute: AuthCustomerRoute,
   AuthShopkeeperRoute: AuthShopkeeperRoute,
+  ShopIdRoute: ShopIdRoute,
+  ShopkeeperDashboardRoute: ShopkeeperDashboardRoute,
   ShopkeeperDetailsRoute: ShopkeeperDetailsRoute,
   ShopkeeperOnboardingRoute: ShopkeeperOnboardingRoute,
 }
