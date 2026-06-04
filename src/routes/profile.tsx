@@ -7,12 +7,12 @@ export const Route = createFileRoute("/profile")({
   component: Profile,
 });
 
-const sections = [
+const sections: { icon: typeof User2; label: string; desc: string; to?: string }[] = [
   { icon: User2, label: "Account Information", desc: "Name, phone, email" },
   { icon: Bookmark, label: "Saved Shops", desc: "12 shops", to: "/saved" },
   { icon: History, label: "Search History", desc: "Recent image searches" },
   { icon: Settings, label: "Settings", desc: "Notifications, privacy" },
-] as const;
+];
 
 function Profile() {
   return (
