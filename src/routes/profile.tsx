@@ -44,7 +44,7 @@ function Profile() {
             return (
               <li key={label} className="mb-2 last:mb-0">
                 {to ? (
-                  <Link to={to} className="flex items-center gap-3 rounded-2xl bg-card p-3 shadow-soft">
+                  <Link to={to as "/saved"} className="flex items-center gap-3 rounded-2xl bg-card p-3 shadow-soft">
                     {Inner}
                   </Link>
                 ) : (
