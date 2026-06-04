@@ -1,33 +1,22 @@
 import { cn } from "@/lib/utils";
+import logoAsset from "@/assets/glimp-logo.png.asset.json";
 
 interface LogoProps {
   size?: number;
   className?: string;
+  rounded?: boolean;
 }
 
-export function Logo({ size = 96, className }: LogoProps) {
+export function Logo({ size = 96, className, rounded = true }: LogoProps) {
   return (
-    <svg
+    <img
+      src={logoAsset.url}
+      alt="Glimp logo"
       width={size}
       height={size}
-      viewBox="0 0 96 96"
-      fill="none"
-      className={cn("text-navy", className)}
-      aria-label="Glimp logo"
-    >
-      <circle cx="48" cy="48" r="44" fill="currentColor" />
-      <circle cx="48" cy="48" r="26" fill="var(--color-cream)" />
-      <circle cx="48" cy="48" r="14" fill="currentColor" />
-      <circle cx="58" cy="38" r="5" fill="var(--color-cream)" />
-      <path
-        d="M72 14 L86 8 L80 22"
-        stroke="var(--color-brand)"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-    </svg>
+      className={cn(rounded && "rounded-3xl", "object-contain", className)}
+      style={{ width: size, height: size }}
+    />
   );
 }
 
