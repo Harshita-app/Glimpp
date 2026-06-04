@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TrendingRouteImport } from './routes/trending'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as ScanRouteImport } from './routes/scan'
 import { Route as SavedRouteImport } from './routes/saved'
@@ -28,6 +29,11 @@ import { Route as AuthCustomerRouteImport } from './routes/auth.customer'
 const TrendingRoute = TrendingRouteImport.update({
   id: '/trending',
   path: '/trending',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SecurityRoute = SecurityRouteImport.update({
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/saved': typeof SavedRoute
   '/scan': typeof ScanRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trending': typeof TrendingRoute
   '/auth/customer': typeof AuthCustomerRoute
   '/auth/shopkeeper': typeof AuthShopkeeperRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   '/saved': typeof SavedRoute
   '/scan': typeof ScanRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trending': typeof TrendingRoute
   '/auth/customer': typeof AuthCustomerRoute
   '/auth/shopkeeper': typeof AuthShopkeeperRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/saved': typeof SavedRoute
   '/scan': typeof ScanRoute
   '/security': typeof SecurityRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/trending': typeof TrendingRoute
   '/auth/customer': typeof AuthCustomerRoute
   '/auth/shopkeeper': typeof AuthShopkeeperRoute
@@ -164,6 +173,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/scan'
     | '/security'
+    | '/sitemap.xml'
     | '/trending'
     | '/auth/customer'
     | '/auth/shopkeeper'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/scan'
     | '/security'
+    | '/sitemap.xml'
     | '/trending'
     | '/auth/customer'
     | '/auth/shopkeeper'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/saved'
     | '/scan'
     | '/security'
+    | '/sitemap.xml'
     | '/trending'
     | '/auth/customer'
     | '/auth/shopkeeper'
@@ -216,6 +228,7 @@ export interface RootRouteChildren {
   SavedRoute: typeof SavedRoute
   ScanRoute: typeof ScanRoute
   SecurityRoute: typeof SecurityRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TrendingRoute: typeof TrendingRoute
   AuthCustomerRoute: typeof AuthCustomerRoute
   AuthShopkeeperRoute: typeof AuthShopkeeperRoute
@@ -232,6 +245,13 @@ declare module '@tanstack/react-router' {
       path: '/trending'
       fullPath: '/trending'
       preLoaderRoute: typeof TrendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/security': {
@@ -344,6 +364,7 @@ const rootRouteChildren: RootRouteChildren = {
   SavedRoute: SavedRoute,
   ScanRoute: ScanRoute,
   SecurityRoute: SecurityRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TrendingRoute: TrendingRoute,
   AuthCustomerRoute: AuthCustomerRoute,
   AuthShopkeeperRoute: AuthShopkeeperRoute,
@@ -355,3 +376,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
