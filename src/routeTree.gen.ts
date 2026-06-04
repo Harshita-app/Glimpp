@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ShopkeeperOnboardingRouteImport } from './routes/shopkeeper.onboarding'
+import { Route as ShopkeeperDetailsRouteImport } from './routes/shopkeeper.details'
+import { Route as AuthShopkeeperRouteImport } from './routes/auth.shopkeeper'
+import { Route as AuthCustomerRouteImport } from './routes/auth.customer'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopkeeperOnboardingRoute = ShopkeeperOnboardingRouteImport.update({
+  id: '/shopkeeper/onboarding',
+  path: '/shopkeeper/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopkeeperDetailsRoute = ShopkeeperDetailsRouteImport.update({
+  id: '/shopkeeper/details',
+  path: '/shopkeeper/details',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthShopkeeperRoute = AuthShopkeeperRouteImport.update({
+  id: '/auth/shopkeeper',
+  path: '/auth/shopkeeper',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthCustomerRoute = AuthCustomerRouteImport.update({
+  id: '/auth/customer',
+  path: '/auth/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth/customer': typeof AuthCustomerRoute
+  '/auth/shopkeeper': typeof AuthShopkeeperRoute
+  '/shopkeeper/details': typeof ShopkeeperDetailsRoute
+  '/shopkeeper/onboarding': typeof ShopkeeperOnboardingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth/customer': typeof AuthCustomerRoute
+  '/auth/shopkeeper': typeof AuthShopkeeperRoute
+  '/shopkeeper/details': typeof ShopkeeperDetailsRoute
+  '/shopkeeper/onboarding': typeof ShopkeeperOnboardingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth/customer': typeof AuthCustomerRoute
+  '/auth/shopkeeper': typeof AuthShopkeeperRoute
+  '/shopkeeper/details': typeof ShopkeeperDetailsRoute
+  '/shopkeeper/onboarding': typeof ShopkeeperOnboardingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth/customer'
+    | '/auth/shopkeeper'
+    | '/shopkeeper/details'
+    | '/shopkeeper/onboarding'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth/customer'
+    | '/auth/shopkeeper'
+    | '/shopkeeper/details'
+    | '/shopkeeper/onboarding'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth/customer'
+    | '/auth/shopkeeper'
+    | '/shopkeeper/details'
+    | '/shopkeeper/onboarding'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthCustomerRoute: typeof AuthCustomerRoute
+  AuthShopkeeperRoute: typeof AuthShopkeeperRoute
+  ShopkeeperDetailsRoute: typeof ShopkeeperDetailsRoute
+  ShopkeeperOnboardingRoute: typeof ShopkeeperOnboardingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,12 +104,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shopkeeper/onboarding': {
+      id: '/shopkeeper/onboarding'
+      path: '/shopkeeper/onboarding'
+      fullPath: '/shopkeeper/onboarding'
+      preLoaderRoute: typeof ShopkeeperOnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shopkeeper/details': {
+      id: '/shopkeeper/details'
+      path: '/shopkeeper/details'
+      fullPath: '/shopkeeper/details'
+      preLoaderRoute: typeof ShopkeeperDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/shopkeeper': {
+      id: '/auth/shopkeeper'
+      path: '/auth/shopkeeper'
+      fullPath: '/auth/shopkeeper'
+      preLoaderRoute: typeof AuthShopkeeperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/customer': {
+      id: '/auth/customer'
+      path: '/auth/customer'
+      fullPath: '/auth/customer'
+      preLoaderRoute: typeof AuthCustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthCustomerRoute: AuthCustomerRoute,
+  AuthShopkeeperRoute: AuthShopkeeperRoute,
+  ShopkeeperDetailsRoute: ShopkeeperDetailsRoute,
+  ShopkeeperOnboardingRoute: ShopkeeperOnboardingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
